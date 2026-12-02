@@ -1,0 +1,7 @@
+app:
+  project-name: product-management-system
+  environment: development
+
+logging:
+  level:
+    root: INFO
