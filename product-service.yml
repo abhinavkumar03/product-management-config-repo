@@ -26,3 +26,6 @@ eureka:
 
 app:
   service-description: Product management and catalog service
+
+jwt:
+  secret: ${JWT_SECRET:+ItV/imCANG/9k9lZn4VgMyaPQ5sLcqz1rtQ5qHphrU=}
