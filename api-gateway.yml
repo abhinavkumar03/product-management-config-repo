@@ -19,3 +19,5 @@ spring:
               uri: lb://USER-SERVICE
               predicates:
                 - Path=/api/users/**
+jwt:
+  secret: ${JWT_SECRET:+ItV/imCANG/9k9lZn4VgMyaPQ5sLcqz1rtQ5qHphrU=}
