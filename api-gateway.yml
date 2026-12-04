@@ -1,4 +1,3 @@
-
 spring:
   cloud:
     gateway:
@@ -19,6 +18,28 @@ spring:
               uri: lb://USER-SERVICE
               predicates:
                 - Path=/api/users/**
+
+            - id: product-service-docs
+              uri: lb://PRODUCT-SERVICE
+              predicates:
+                - Path=/v3/api-docs/product-service
+              filters:
+                - RewritePath=/v3/api-docs/product-service, /v3/api-docs
+
+            - id: order-service-docs
+              uri: lb://ORDER-SERVICE
+              predicates:
+                - Path=/v3/api-docs/order-service
+              filters:
+                - RewritePath=/v3/api-docs/order-service, /v3/api-docs
+
+            - id: user-service-docs
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/v3/api-docs/user-service
+              filters:
+                - RewritePath=/v3/api-docs/user-service, /v3/api-docs
+
 jwt:
   secret: ${JWT_SECRET:+ItV/imCANG/9k9lZn4VgMyaPQ5sLcqz1rtQ5qHphrU=}
 
@@ -35,7 +56,6 @@ management:
       show-details: always
       probes:
         enabled: true
-
   info:
     env:
       enabled: true
@@ -43,7 +63,18 @@ management:
       name: API Gateway
       description: Central entry point for Product Management APIs
       version: 1.0.0
-
   zipkin:
     tracing:
       endpoint: http://localhost:9411/api/v2/spans
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls-primary-name: Product Service
+    urls:
+      - name: Product Service
+        url: /v3/api-docs/product-service
+      - name: Order Service
+        url: /v3/api-docs/order-service
+      - name: User Service
+        url: /v3/api-docs/user-service
