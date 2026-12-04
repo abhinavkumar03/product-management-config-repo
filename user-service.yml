@@ -41,3 +41,11 @@ jwt:
   secret: ${JWT_SECRET:+ItV/imCANG/9k9lZn4VgMyaPQ5sLcqz1rtQ5qHphrU=}
   expiration-ms: 3600000
 
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [%X{traceId:-},%X{spanId:-}] %logger{36} - %msg%n"
+
+  level:
+    root: INFO
+    com.tenarai.poc: DEBUG
+
