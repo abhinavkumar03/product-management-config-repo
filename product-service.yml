@@ -33,3 +33,12 @@ jwt:
 internal:
   security:
     api-key: ${INTERNAL_SERVICE_KEY:d759889f45286c7f627b87671fe03a27ba9f11effb978f187ef734fe7f86a761}
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
