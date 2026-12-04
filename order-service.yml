@@ -61,5 +61,15 @@ resilience4j:
         automaticTransitionFromOpenToHalfOpenEnabled: true
         ignoreExceptions:
           - feign.FeignException$NotFound
-
-
+  retry:
+    instances:
+      productServiceRead:
+        maxAttempts: 3
+        waitDuration: 500ms
+        retryExceptions:
+          - feign.FeignException$ServiceUnavailable
+          - feign.FeignException$InternalServerError
+          - feign.RetryableException
+        ignoreExceptions:
+          - feign.FeignException$NotFound
+          - feign.FeignException$BadRequest
