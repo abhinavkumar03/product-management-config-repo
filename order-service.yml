@@ -4,6 +4,13 @@ server:
 spring:
   application:
     name: order-service
+  cloud:
+    openfeign:
+      client:
+        config:
+          product-service:
+            connectTimeout: 3000
+            readTimeout: 5000
 
   datasource:
     url: ${ORDER_DB_URL:jdbc:mysql://localhost:3306/order_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
@@ -39,3 +46,4 @@ jwt:
 internal:
   security:
     api-key: ${INTERNAL_SERVICE_KEY:d759889f45286c7f627b87671fe03a27ba9f11effb978f187ef734fe7f86a761}
+
