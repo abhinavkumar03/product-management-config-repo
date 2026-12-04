@@ -29,3 +29,7 @@ app:
 
 jwt:
   secret: ${JWT_SECRET:+ItV/imCANG/9k9lZn4VgMyaPQ5sLcqz1rtQ5qHphrU=}
+
+internal:
+  security:
+    api-key: ${INTERNAL_SERVICE_KEY:d759889f45286c7f627b87671fe03a27ba9f11effb978f187ef734fe7f86a761}
