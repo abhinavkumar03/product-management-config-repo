@@ -43,10 +43,3 @@ management:
     tracing:
       endpoint: http://localhost:9411/api/v2/spans
 
-logging:
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [%X{traceId:-},%X{spanId:-}] %logger{36} - %msg%n"
-
-  level:
-    root: INFO
-    com.tenarai.poc: DEBUG
