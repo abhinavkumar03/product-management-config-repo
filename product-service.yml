@@ -38,6 +38,22 @@ management:
   tracing:
     sampling:
       probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+    app:
+      name: Product Service
+      description: Product catalog and inventory management
+      version: 1.0.0
 
   zipkin:
     tracing:

@@ -37,13 +37,23 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,metrics,prometheus
   endpoint:
     health:
       show-details: always
+    probes:
+      enabled: true
+  info:
+    env:
+      enabled: true
+    app:
+      name: Order Service
+      description: Order creation and lifecycle management
+      version: 1.0.0
   tracing:
     sampling:
       probability: 1.0
+
 
   zipkin:
     tracing:
