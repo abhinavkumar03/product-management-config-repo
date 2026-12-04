@@ -47,3 +47,19 @@ internal:
   security:
     api-key: ${INTERNAL_SERVICE_KEY:d759889f45286c7f627b87671fe03a27ba9f11effb978f187ef734fe7f86a761}
 
+resilience4j:
+  circuitbreaker:
+    instances:
+      productService:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        ignoreExceptions:
+          - feign.FeignException$NotFound
+
+
